@@ -1,0 +1,49 @@
+{% include 'header.html' %}
+<div style="clear:both;"></div>
+	
+<div class="card mb-3"  style="margin-top:20px;">
+  <div class="card-header">
+            <i class="fas fa-table"></i>
+            View Doctor List</div>
+			
+          <div class="card-body">
+            <div class="table-responsive">
+              <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                <thead>
+                  <tr>
+                    <th>Sno</th>
+                    <th>Doctor Name</th>
+                    <th>Email Id </th>
+                    <th>Specialist </th>
+                    <th>Phone Number</th>
+                    <th>Hospital Address</th>
+					<th>Send</th>
+                  
+                  </tr>
+                </thead>
+                <tbody> 
+                  {% for i in detail %}
+                  <tr>
+                    <td>{{forloop.counter}}</td>
+                    <td>{{i.doctor_name}}</td>
+					<td>{{i.mail}}</td>
+          <td>{{i.specialist}}</td>
+                    <td>{{i.mobile}}</td>
+                    <td>{{i.hospital_address}}</td>
+                    <td><a href="{% url 'send_data' pk=i.id p_id=pk %}" class="btn btn-warning"><i class=" 
+fa fa-paper-plane"></i> Send</a>  </td>
+                   
+                      
+                  </tr>
+				  {% empty %}
+                   <tr>
+                      <td colspan="8" class="text-center bg-primary">No Doctors </td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+		  
+</div>
+{% include 'footer.html' %}

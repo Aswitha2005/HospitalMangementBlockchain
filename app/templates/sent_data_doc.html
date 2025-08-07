@@ -1,0 +1,45 @@
+{% include 'header.html' %}
+<div style="clear:both;"></div>
+	
+<div class="card mb-3"  style="margin-top:20px;">
+  <div class="card-header">
+            <i class="fas fa-table"></i>
+            View Patients List</div>
+			
+          <div class="card-body">
+            <div class="table-responsive">
+              <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                <thead>
+                  <tr>
+                    <th>Sno</th>
+                    <th>Patient ID</th>
+                    <th>Doctor Name</th>
+                    <th>Send Time</th>
+                    <th>Final Time</th>
+				            
+                  
+                  </tr>
+                </thead>
+                <tbody> 
+                  {% for i in detail %}
+                  <tr>
+                    <td>{{forloop.counter}}</td>
+                    <td>{{i.patient_id}}</td>
+                    <td>{{i.doctor_id}}</td>
+					<td>{{i.created_at}}</td>
+          <td>{{i.future_time}}</td>
+                 
+                      
+                  </tr>
+				  {% empty %}
+                   <tr>
+                      <td colspan="8" class="text-center bg-primary">No Patients </td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+		  
+</div>
+{% include 'footer.html' %}

@@ -1,0 +1,43 @@
+from django.urls import path
+from . import views
+from django.conf.urls import url
+
+urlpatterns = [
+	path('',views.home,name='home'),
+    path('dashboard/',views.dashboard,name='dashboard'),
+    path('doctor_register/',views.doctor_register,name='doctor_register'),
+    path('customer_register/',views.customer_register,name='customer_register'),
+    path('customer_login/',views.customer_login,name='customer_login'),
+	path('customer_appointments/',views.customer_appointments,name='customer_appointments'),
+    path('doctor_login/',views.doctor_login,name='doctor_login'),
+    path('add_visiting_hour/',views.add_visiting_hour,name='add_visiting_hour'),
+    path('view_visiting_hours/',views.view_visiting_hours,name='view_visiting_hours'),
+    path('appointment/',views.appointment,name='appointment'),
+    path('customer_dashboard/',views.customer_dashboard,name='customer_dashboard'),
+    path('search_doctor/',views.search_doctor,name='search_doctor'),
+    path('customer_logout/',views.customer_logout,name='customer_logout'),
+    path('logout/',views.logout,name='logout'),
+    path('book_appointment/',views.appoint,name='appoint'),
+    path('update_status/<int:pk>/',views.update_status,name='update_status'),
+    path('cancel_app/<int:pk>/',views.cancel_app,name='cancel_app'),
+    path('edit_visiting/<int:pk>/',views.edit_visiting,name='edit_visiting'),
+    path('delete_visiting/<int:pk>/',views.delete_visiting,name='delete_visiting'),
+	path('search_patient/',views.search_patient,name='search_patient'),
+	path('add_patient/',views.add_patient,name='add_patient'),
+	path('add_report/<int:pk>/<int:pid>/',views.add_report,name='add_report'),
+	path('view_report/<int:pk>/',views.view_report,name='view_report'),
+	path('patient_report/',views.patient_report,name='patient_report'),
+	path('send_doc/',views.send_doc,name='send_doc'),
+	path('doctor_list/<int:pk>/',views.doctor_list,name='doctor_list'),
+	path('send_data/<int:pk>/<int:p_id>/',views.send_data,name='send_data'),
+    path('received_data/',views.received_data,name='received_data'),
+    path('send_to_blockchain/', views.send_to_blockchain, name='send_to_blockchain'),
+    path('sent_data_doc/', views.sent_data_doc, name='sent_data_doc'),
+    path('add_patient_report/', views.add_patient_report, name='add_patient_report'),
+    path('compare_time/<int:pk>/', views.compare_time, name='compare_time'),
+    path('send_request_doctor/<int:pk>/', views.send_request_doctor, name='send_request_doctor'),
+    path('requested_dataa/', views.requested_dataa, name='requested_dataa'),
+    path('resend_data/<int:pk>/', views.resend_data, name='resend_data'),
+    path('patient_detail/', views.patient_detail, name='patient_detail'),
+]
+
